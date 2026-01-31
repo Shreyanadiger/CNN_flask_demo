@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello {{name}}</title>
+    <title>Welcome {{name}}</title>
     <style>
         * {
             margin: 0;
@@ -13,71 +13,93 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #f5f5f5;
+            font-family: Georgia, serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #f0f0f0;
+            min-height: 100vh;
             padding: 2rem;
         }
 
+        .welcome-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid #ffd700;
+        }
+
         h1 {
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+
+        .name {
+            font-size: 2.5rem;
+            color: #fff;
+        }
+
+        .message {
+            margin: 1.5rem 0;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .spells h3 {
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+
+        .spell-list {
+            list-style: none;
+            text-align: left;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        .spell-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        nav {
             text-align: center;
-            margin-bottom: 2rem;
-            color: #333;
+            margin-top: 2rem;
         }
 
-        .cards {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .card {
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            width: 300px;
-            text-align: center;
-        }
-
-        .card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-        }
-
-        .card h3 {
-            padding: 1rem;
-            color: #333;
-            background: #fff;
+        nav a {
+            color: #ffd700;
+            margin: 0 1rem;
         }
     </style>
 </head>
 
 <body>
-    <h1>Hello {{name}}</h1>
+    <div class="welcome-card">
+        <h1>⚡ Welcome to Hogwarts ⚡</h1>
+        <p class="name">{{name}}</p>
 
-    <p style="text-align: center; margin-bottom: 2rem;">
-        <a href="/">Home</a> |
-        <a href="/abc">ABC Page</a>
-    </p>
+        <p class="message">
+            "It does not do to dwell on dreams and forget to live."<br>
+            — A wise wizard
+        </p>
 
-    <div class="cards">
-        <div class="card">
-            <img src="{{ url_for('static', filename='butterfly1.png') }}" alt="Blue Morpho">
-            <h3>Blue Morpho Butterfly</h3>
-        </div>
-
-        <div class="card">
-            <img src="{{ url_for('static', filename='butterfly2.png') }}" alt="Purple Emperor">
-            <h3>Purple Emperor Butterfly</h3>
-        </div>
-
-        <div class="card">
-            <img src="{{ url_for('static', filename='butterfly3.png') }}" alt="Cracker Butterfly">
-            <h3>Cracker Butterfly</h3>
+        <div class="spells">
+            <h3>🪄 Basic Spells to Learn</h3>
+            <ul class="spell-list">
+                <li>✨ <strong>Lumos</strong> - Creates light</li>
+                <li>✨ <strong>Alohomora</strong> - Unlocks doors</li>
+                <li>✨ <strong>Wingardium Leviosa</strong> - Levitation</li>
+                <li>✨ <strong>Expelliarmus</strong> - Disarming charm</li>
+                <li>✨ <strong>Accio</strong> - Summoning charm</li>
+            </ul>
         </div>
     </div>
+
+    <nav>
+        <a href="/">Home</a> | <a href="/abc">Houses</a>
+    </nav>
 </body>
 
 </html>

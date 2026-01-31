@@ -1,11 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>hello-world</title>
+    <title>Hogwarts Houses</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            background: #1a1a2e;
+            color: #f0f0f0;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffd700;
+            margin-bottom: 2rem;
+        }
+
+        .houses {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .house {
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .gryffindor {
+            background: linear-gradient(135deg, #740001, #ae0001);
+        }
+
+        .slytherin {
+            background: linear-gradient(135deg, #1a472a, #2a623d);
+        }
+
+        .ravenclaw {
+            background: linear-gradient(135deg, #0e1a40, #222f5b);
+        }
+
+        .hufflepuff {
+            background: linear-gradient(135deg, #ecb939, #f0c75e);
+            color: #1a1a1a;
+        }
+
+        .house h2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .house p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .emoji {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        nav {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        nav a {
+            color: #ffd700;
+            margin: 0 1rem;
+        }
+    </style>
 </head>
+
 <body>
-    <p>hello abc</p>
+    <h1>🏰 The Four Houses of Hogwarts</h1>
+
+    <div class="houses">
+        <div class="house gryffindor">
+            <div class="emoji">🦁</div>
+            <h2>Gryffindor</h2>
+            <p><strong>Traits:</strong> Bravery, Courage, Daring</p>
+            <p><strong>Element:</strong> Fire</p>
+        </div>
+
+        <div class="house slytherin">
+            <div class="emoji">🐍</div>
+            <h2>Slytherin</h2>
+            <p><strong>Traits:</strong> Ambition, Cunning, Resourcefulness</p>
+            <p><strong>Element:</strong> Water</p>
+        </div>
+
+        <div class="house ravenclaw">
+            <div class="emoji">🦅</div>
+            <h2>Ravenclaw</h2>
+            <p><strong>Traits:</strong> Wisdom, Creativity, Intelligence</p>
+            <p><strong>Element:</strong> Air</p>
+        </div>
+
+        <div class="house hufflepuff">
+            <div class="emoji">🦡</div>
+            <h2>Hufflepuff</h2>
+            <p><strong>Traits:</strong> Loyalty, Patience, Hard Work</p>
+            <p><strong>Element:</strong> Earth</p>
+        </div>
+    </div>
+
+    <nav>
+        <a href="/">Home</a> | <a href="/shreya">Name Page</a>
+    </nav>
 </body>
+
 </html>
