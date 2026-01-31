@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hogwarts Letter</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Tangerine:wght@400;700&family=IM+Fell+English:ital@0;1&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #1c1c1c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'IM Fell English', serif;
+            padding: 2rem;
+        }
+
+        .container {
+            position: relative;
+        }
+
+        /* Envelope */
+        .envelope {
+            width: 420px;
+            height: 280px;
+            background: #d4b896;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope:hover {
+            transform: scale(1.02);
+        }
+
+        .envelope.hidden {
+            display: none;
+        }
+
+        /* Envelope flap */
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 140px;
+            background: #c9a87c;
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+        }
+
+        /* Green ink address */
+        .address {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            color: #0d5c0d;
+            z-index: 2;
+        }
+
+        .address-name {
+            font-family: 'Tangerine', cursive;
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+
+        .address-detail {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin-top: 5px;
+        }
+
+        /* Wax Seal */
+        .seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background: radial-gradient(circle at 35% 35%, #a02020, #6b0f0f 60%, #450a0a);
+            border-radius: 50%;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .seal-letter {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ffd700;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .click-text {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #888;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        /* Letter */
+        .letter {
+            display: none;
+            width: 500px;
+            background: #f8f4e8;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .letter.visible {
+            display: block;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hogwarts Header */
+        .letter-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .crest {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .school-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: #1a1a1a;
+        }
+
+        .school-motto {
+            font-size: 0.75rem;
+            color: #555;
+            font-style: italic;
+            margin-top: 3px;
+        }
+
+        .headmaster {
+            font-size: 0.7rem;
+            color: #666;
+            margin-top: 8px;
+            line-height: 1.4;
+        }
+
+        .divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #999, transparent);
+            margin: 1.5rem 0;
+        }
+
+        /* Letter Content */
+        .letter-body {
+            color: #0d5c0d;
+            line-height: 1.8;
+        }
+
+        .greeting {
+            margin-bottom: 1.5rem;
+        }
+
+        .recipient-name {
+            font-family: 'Tangerine', cursive;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .hello-world {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            text-align: center;
+            color: #8b0000;
+            margin: 1.5rem 0;
+            letter-spacing: 2px;
+        }
+
+        .main-text {
+            text-align: justify;
+            margin-bottom: 1rem;
+        }
+
+        .closing {
+            margin-top: 2rem;
+            text-align: left;
+        }
+
+        .yours {
+            margin-bottom: 0.5rem;
+        }
+
+        .signature {
+            font-family: 'Tangerine', cursive;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .title-role {
+            font-size: 0.85rem;
+            color: #555;
+            font-style: italic;
+        }
+
+        .back-btn {
+            display: block;
+            margin: 2rem auto 0;
+            padding: 0.6rem 1.5rem;
+            background: #0d5c0d;
+            color: #fff;
+            border: none;
+            font-family: 'IM Fell English', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #0a4a0a;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Envelope -->
+        <div class="envelope" id="envelope" onclick="openLetter()">
+            <div class="address">
+                <p class="address-name">Ms. Shreya Nadiger</p>
+                <p class="address-detail">
+                    The Bedroom<br>
+                    India
+                </p>
+            </div>
+            <div class="seal">
+                <span class="seal-letter">H</span>
+            </div>
+            <p class="click-text">Click to open</p>
+        </div>
+
+        <!-- Letter -->
+        <div class="letter" id="letter">
+            <div class="letter-header">
+                <div class="crest">🦁🦅🦡🐍</div>
+                <p class="school-name">HOGWARTS SCHOOL</p>
+                <p class="school-motto">of Witchcraft and Wizardry</p>
+                <p class="headmaster">
+                    Headmaster: Albus Dumbledore<br>
+                    <em>(Order of Merlin, First Class, Grand Sorc., Chf. Warlock,<br>
+                        Supreme Mugwump, International Confed. of Wizards)</em>
+                </p>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="letter-body">
+                <p class="greeting">Dear <span class="recipient-name">Ms. Shreya Nadiger</span>,</p>
+
+                <p class="hello-world">Hello, World!</p>
+
+                <p class="main-text">
+                    We are pleased to inform you that you have been accepted at Hogwarts School of Witchcraft and
+                    Wizardry.
+                </p>
+
+                <p class="main-text">
+                    Please find enclosed a list of all necessary books and equipment. Term begins on 1 September. We
+                    await your owl by no later than 31 July.
+                </p>
+
+                <div class="closing">
+                    <p class="yours">Yours sincerely,</p>
+                    <p class="signature">Minerva McGonagall</p>
+                    <p class="title-role">Deputy Headmistress</p>
+                </div>
+            </div>
+
+            <button class="back-btn" onclick="closeLetter()">Close Letter</button>
+        </div>
+    </div>
+
+    <script>
+        function openLetter() {
+            document.getElementById('envelope').classList.add('hidden');
+            document.getElementById('letter').classList.add('visible');
+        }
+
+        function closeLetter() {
+            document.getElementById('letter').classList.remove('visible');
+            document.getElementById('envelope').classList.remove('hidden');
+        }
+    </script>
+</body>
+
+</html>
