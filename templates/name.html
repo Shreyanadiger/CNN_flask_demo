@@ -57,6 +57,11 @@
 <body>
     <h1>Hello {{name}}</h1>
 
+    <p style="text-align: center; margin-bottom: 2rem;">
+        <a href="/">Home</a> |
+        <a href="/abc">ABC Page</a>
+    </p>
+
     <div class="cards">
         <div class="card">
             <img src="{{ url_for('static', filename='butterfly1.png') }}" alt="Blue Morpho">
